@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEVORA — Where every touch becomes value</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="NEVORA — умная NFC-система оплаты и благодарности для сервиса и бизнеса."
+  />
+  <style>
+    :root {
+      --bg: #050b1a;
+      --bg-soft: #0d1730;
+      --accent: #1f4bff;
+      --accent-soft: #3f6bff;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --card: #111827;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 999px;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(3, 7, 18, 0.92),
+        rgba(3, 7, 18, 0.7),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+    }
+
+    .nav-phone {
+      font-weight: 500;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 56px 0 72px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 4vw, 46px);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 22px;
+    }
+
+    .hero-tagline {
+      font-size: 15px;
+      font-style: italic;
+      color: #e5e7eb;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #f9fafb;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary span.arrow {
+      margin-left: 8px;
+      font-size: 15px;
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-note strong {
+      color: #e5e7eb;
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 420px;
+      background: radial-gradient(circle at top left, #1e293b, #020617);
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(
+        from 210deg,
+        transparent,
+        rgba(96, 165, 250, 0.16),
+        transparent 40%
+      );
+      opacity: 0.7;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-card-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-card-logo span:first-child {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-card-logo span:last-child {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-card-wave {
+      font-size: 20px;
+      color: #e5e7eb;
+    }
+
+    .hero-card-body {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(148, 163, 184, 0.7);
+      background: #020617;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-emp {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-emp-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-emp-role {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-emp-company {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .hero-card-footer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pill strong {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 46px 0;
+    }
+
+    section:nth-of-type(odd) {
+      background: radial-gradient(circle at top left, #020617, #020617);
+    }
+
+    section:nth-of-type(even) {
+      background: radial-gradient(circle at top left, #020617, #020617);
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .section-lead {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    ul.clean {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    ul.clean li::before {
+      content: "•";
+      color: var(--accent-soft);
+      margin-right: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .mini-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .columns-3 .card {
+      padding: 16px 14px 14px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #111827, #020617);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.36);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-card-main {
+      max-width: 520px;
+    }
+
+    .contact-card-main h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .contact-card-main p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .contact-phone {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .contact-phone span {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    footer {
+      padding: 18px 0 24px;
+      border-top: 1px solid rgba(30, 64, 175, 0.6);
+      background: #020617;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 880px) {
+      .hero {
+        padding-top: 32px;
+      }
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .nav-links {
+        display: none;
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        max-width: 360px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-card {
+        padding: 20px 16px;
+        border-radius: 22px;
+      }
+      .hero-title {
+        font-size: 30px;
+      }
+      .hero-subtitle {
+        font-size: 14px;
+      }
+      .nav-phone {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Навигация -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="nav-left">
+          <div class="logo-circle">N</div>
+          <div class="logo-text">NEVORA</div>
+        </div>
+        <nav class="nav-links">
+          <a href="#about">О продукте</a>
+          <a href="#how">Как работает</a>
+          <a href="#benefits">Преимущества</a>
+          <a href="#business">Бизнес-модель</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+        <a class="nav-phone" href="tel:+971567077067">
+          +971 56 707 7067
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker">FINTECH · NFC · SERVICE</div>
+          <h1 class="hero-title">Цифровая благодарность за&nbsp;5–8 секунд</h1>
+          <p class="hero-subtitle">
+            NEVORA — умная NFC-система, позволяющая клиенту оплатить услугу
+            или оставить чаевые конкретному сотруднику одним касанием
+            телефона.
+          </p>
+          <div class="hero-tagline">Where every touch becomes value.</div>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              Связаться по проекту
+              <span class="arrow">›</span>
+            </a>
+            <span class="hero-note">
+              <strong>Дубай · GCC рынок</strong> · запуск пилотных проектов
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-inner">
+              <div class="hero-card-header">
+                <div class="hero-card-logo">
+                  <span>SMART NFC</span>
+                  <span>NEVORA ID · PAY</span>
+                </div>
+                <div class="hero-card-wave"></div>
+              </div>
+              <div class="hero-card-body">
+                <div class="hero-avatar">
+                  <!-- Можно заменить на реальное фото -->
+                  <img
+                    src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400"
+                    alt="Service staff"
+                  />
+                </div>
+                <div class="hero-emp">
+                  <div class="hero-emp-name">Alex Carter</div>
+                  <div class="hero-emp-role">Service Professional</div>
+                  <div class="hero-emp-company">Company: AC SERVICE / LUXURY RETAIL</div>
+                </div>
+              </div>
+              <div class="hero-card-footer">
+                <div class="pill">
+                  <span>Оплата</span>
+                  <strong>Услуга / Чаевые</strong>
+                </div>
+                <div class="pill">
+                  <span>Секунд до зачисления</span>
+                  <strong>5–8 сек</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О продукте -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">О продукте</div>
+        <h2 class="section-title">Что такое NEVORA</h2>
+        <p class="section-lead">
+          NEVORA — премиальная финтех-платформа, которая напрямую соединяет клиента
+          с тем, кто его обслуживает. Одно касание смартфона к NFC-карте — и клиент
+          может оплатить услугу или поблагодарить конкретного сотрудника.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Цифровая благодарность вместо наличных</h3>
+          <p>
+            Наличных всё меньше, но люди по-прежнему хотят благодарить за
+            хороший сервис. NEVORA превращает эту благодарность в удобный,
+            понятный и отслеживаемый цифровой поток.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Персональный профиль каждого сотрудника</h3>
+          <p>
+            У каждого работника — своя NFC-карта с фото, именем, ролью и
+            привязкой к компании. Клиент всегда понимает, кому именно он платит.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как работает -->
+  <section id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Механика</div>
+        <h2 class="section-title">Как работает система</h2>
+        <p class="section-lead">
+          Простая схема, понятная любому пользователю: от гостя ресторана до
+          клиента автосервиса.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <ul class="clean">
+            <li>Сотрудник получает персональную NFC-карту NEVORA.</li>
+            <li>Клиент подносит к карте свой телефон.</li>
+            <li>Открывается страница сотрудника: фото, имя, услуги.</li>
+            <li>Клиент выбирает: оплата услуги или чаевые.</li>
+            <li>Оплата проходит через Apple Pay / банковскую карту.</li>
+            <li>Сумма мгновенно отображается в приложении сотрудника.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Скорость и отсутствие трения</h3>
+          <p>
+            Клиенту не нужно ничего устанавливать. Достаточно телефона с NFC.
+            Весь путь — от касания до успешного платежа — занимает считанные
+            секунды, а сервис остаётся на уровне премиального бренда.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Ценность</div>
+        <h2 class="section-title">Преимущества для всех сторон</h2>
+        <p class="section-lead">
+          NEVORA усиливает мотивацию персонала, повышает выручку бизнеса
+          и делает благодарность клиента простой и естественной.
+        </p>
+      </div>
+
+      <div class="columns-3">
+        <div class="card">
+          <h3>Клиенту</h3>
+          <p>
+            • Быстрая и безопасная оплата без наличных.<br />
+            • Понимание, кого именно он благодарит.<br />
+            • Эмоциональный и современный опыт сервиса.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Сотруднику</h3>
+          <p>
+            • Личный доход не теряется в общей кассе.<br />
+            • Статистика и баланс в приложении.<br />
+            • Рост мотивации и качества работы.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Бизнесу</h3>
+          <p>
+            • Прозрачный учёт и аналитика по каждому сотруднику.<br />
+            • Более лояльный персонал и клиенты.<br />
+            • Дополнительная ценность бренда в глазах рынка.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бизнес-модель и рынок -->
+  <section id="business">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Модель и рынок</div>
+        <h2 class="section-title">Как NEVORA зарабатывает и масштабируется</h2>
+        <p class="section-lead">
+          Платформа изначально спроектирована как международное решение
+          для стран GCC и других рынков.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Бизнес-модель</h3>
+          <p>
+            • Комиссия с каждой транзакции (5–8%).<br />
+            • Подписка для сетевых бизнесов и управлений недвижимостью.<br />
+            • Выпуск и обслуживание NFC-карт.<br />
+            • Корпоративные и white-label решения под крупные бренды.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Рынок GCC</h3>
+          <p>
+            В странах GCC — более 10 миллионов работников сферы услуг:
+            рестораны, отели, клининг, автосервис, AC-сервис, ритейл,
+            премиальный сегмент. NEVORA закрывает для них единый сценарий:
+            как удобно, честно и прозрачно принимать благодарность от клиентов.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Контакты</div>
+        <h2 class="section-title">Обсудить пилот или инвестиции</h2>
+        <p class="section-lead">
+          NEVORA открыта для стратегических партнёров, инвесторов и первых
+          клиентов, готовых вместе формировать новый стандарт сервиса.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-main">
+          <h3>Связаться с основателем</h3>
+          <p>
+            Обсудим пилотный запуск в вашем бизнесе, интеграцию под вашу
+            отрасль или участие в раунде инвестиций.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <div class="contact-phone">
+            <span>Телефон (Dubai):</span><br />
+            <a href="tel:+971567077067">+971 56 707 7067</a>
+          </div>
+          <a href="tel:+971567077067" class="btn-primary">
+            Позвонить сейчас
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <span>© NEVORA, 2025. Where every touch becomes value.</span>
+        <span>Dubai · GCC · Fintech · NFC Service Platform</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
